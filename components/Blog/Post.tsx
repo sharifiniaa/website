@@ -1,17 +1,32 @@
-const Post = ({data}) => {
+import Image from 'next/image';
+import {FC} from 'react';
+import {Article} from '@/mock';
+
+type Props = {
+  data: Article;
+};
+
+const Post: FC<Props> = ({data}) => {
   return (
     <div className="post">
       <h1 className="page-title">{data.title}</h1>
       <div className="article">
         <div className="article-image">
-          <img alt="" src="https://picsum.photos/600/500" />
+          <Image
+            alt=""
+            src="https://picsum.photos/600/500"
+            width={600}
+            height={500}
+            loading="eager"
+            unoptimized
+          />
         </div>
         <div className="article-section">
-          <h4 className="article-title text-10 color-blue">{data.title}</h4>
+          <h2 className="article-title text-10 color-blue">{data.title}</h2>
           <p className="article-paragraph">{data.description}</p>
         </div>
       </div>
-      <style scoped jsx>{`
+      <style jsx>{`
         .post {
           padding-top: 3rem;
           padding-left: 5%;
@@ -38,8 +53,9 @@ const Post = ({data}) => {
           max-height: 340px;
           overflow: hidden;
         }
-        .article-image img {
+        .article-image :global(img) {
           width: 100%;
+          height: auto;
           transition: transform 0.5s ease;
         }
         .article-title {

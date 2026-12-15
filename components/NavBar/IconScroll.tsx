@@ -1,9 +1,7 @@
-import React from 'react';
-
 const IconScroll = () => {
   return (
     <div className="icon-scroll">
-      <style scoped jsx>
+      <style jsx>
         {`
           .icon-scroll {
             position: absolute;
@@ -37,12 +35,32 @@ const IconScroll = () => {
             margin-left: -4px;
             top: 8px;
             border-radius: 4px;
-            -webkit-animation-duration: 1.5s;
-            animation-duration: 1.5s;
-            -webkit-animation-iteration-count: infinite;
-            animation-iteration-count: infinite;
-            -webkit-animation-name: scroll;
+            animation: scroll 1.5s infinite;
             left: 50%;
+          }
+          @keyframes scroll {
+            0% {
+              top: 8px;
+            }
+            40% {
+              opacity: 0.6;
+            }
+            50% {
+              opacity: 0.5;
+            }
+            60% {
+              opacity: 0.4;
+            }
+            80% {
+              opacity: 0.2;
+            }
+            90% {
+              opacity: 0.1;
+            }
+            100% {
+              top: 43px;
+              opacity: 0;
+            }
           }
           @media (max-width: 1200px) {
             .icon-scroll {

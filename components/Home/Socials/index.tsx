@@ -1,5 +1,5 @@
-import React from 'react';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
+import type {IconDefinition} from '@fortawesome/fontawesome-svg-core';
 import {faEnvelope} from '@fortawesome/free-solid-svg-icons';
 import {
   faInstagram,
@@ -8,48 +8,56 @@ import {
   faWhatsapp,
 } from '@fortawesome/free-brands-svg-icons';
 
+type SocialLink = {
+  label: string;
+  href: string;
+  icon: IconDefinition;
+};
+
+const socialLinks: SocialLink[] = [
+  {
+    label: 'Email',
+    href: 'mailto:hosein.sharifinia@gmail.com',
+    icon: faEnvelope,
+  },
+  {
+    label: 'Instagram',
+    href: 'https://www.instagram.com/hossein.sharifinia',
+    icon: faInstagram,
+  },
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/hossein-sharifinia',
+    icon: faLinkedin,
+  },
+  {
+    label: 'Telegram',
+    href: 'https://t.me/sharifiniahosein',
+    icon: faTelegram,
+  },
+  {
+    label: 'WhatsApp',
+    href: 'https://web.whatsapp.com/send?phone=989115538225',
+    icon: faWhatsapp,
+  },
+];
+
 const Socials = () => {
   return (
     <div className="socials">
-      <a
-        className="text-11 color-light-blue link-icon"
-        href="mailto:hosein.sharifinia@gmail.com"
-      >
-        <FontAwesomeIcon className="--icon" icon={faEnvelope} />
-      </a>
-      <a
-        href="https://www.instagram.com/hossein.sharifinia"
-        className="text-11 color-light-blue link-icon"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <FontAwesomeIcon className="--icon" icon={faInstagram} />
-      </a>
-      <a
-        href="https://www.linkedin.com/in/hossein-sharifinia"
-        className="  text-11 color-light-blue link-icon"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <FontAwesomeIcon className="--icon" icon={faLinkedin} />
-      </a>
-      <a
-        href="https://t.me/sharifiniahosein"
-        className="  text-11 color-light-blue link-icon"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <FontAwesomeIcon className="--icon" icon={faTelegram} />
-      </a>
-      <a
-        href="https://web.whatsapp.com/send?phone=989115538225"
-        className="  text-11 color-light-blue link-icon"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <FontAwesomeIcon className="--icon" icon={faWhatsapp} />
-      </a>
-      <style scoped jsx>
+      {socialLinks.map(({label, href, icon}) => (
+        <a
+          key={label}
+          href={href}
+          aria-label={label}
+          className="text-11 color-light-blue link-icon"
+          target={href.startsWith('https') ? '_blank' : undefined}
+          rel="noopener noreferrer"
+        >
+          <FontAwesomeIcon icon={icon} />
+        </a>
+      ))}
+      <style jsx>
         {`
           .socials {
             margin-top: 2rem;

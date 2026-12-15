@@ -1,8 +1,5 @@
-import React from 'react';
 import Link from 'next/link';
 import Socials from './Socials';
-// import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
-// import {faSmile} from '@fortawesome/free-regular-svg-icons';
 
 const HomeRight = () => {
   return (
@@ -15,10 +12,9 @@ const HomeRight = () => {
         <Link href="/#contact" className="message-link color-white pl-2">
           Message!
         </Link>
-        {/*<FontAwesomeIcon className="pl-2"  icon={faSmile} />*/}
       </p>
       <Socials />
-      <style scoped jsx>
+      <style jsx>
         {`
           .home-right {
             flex: 1 2;

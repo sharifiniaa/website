@@ -13,7 +13,7 @@ const MyInfoItem: FC<IMyInfoItem> = ({title, content}) => {
       <p className="my-info-item my-info-item-content mb-0 mt-3 text-5 color-pink">
         {content}
       </p>
-      <style scoped jsx>{`
+      <style jsx>{`
         .my-info-item {
           line-height: 100%;
         }

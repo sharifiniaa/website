@@ -1,13 +1,13 @@
-import Article from './Article';
 import {blog} from '@/mock';
+import Article from './Article';
 
 const BlogWrapper = () => {
   return (
     <div className="blog-wrapper d-flex align-items-center justify-content-between">
-      {blog.map((item, i) => (
-        <Article data={item} key={i} />
+      {blog.map(item => (
+        <Article data={item} key={item.id} />
       ))}
-      <style scoped jsx>
+      <style jsx>
         {`
           @media (max-width: 768px) {
             .blog-wrapper {

@@ -1,4 +1,3 @@
-import React from 'react';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {faRocket} from '@fortawesome/free-solid-svg-icons';
 import {skills} from '@/mock';
@@ -19,15 +18,15 @@ const TechStack = () => {
             <FontAwesomeIcon className="pl-2" icon={faRocket} />
           </p>
           <div className="d-flex flex-column flex-sm-row flex-sm-wrap">
-            {skills.map((item, i) => (
-              <div key={i} className="skill-item w-100 d-flex">
+            {skills.map(item => (
+              <div key={item.name} className="skill-item w-100 d-flex">
                 <TechItem item={item} />
               </div>
             ))}
           </div>
         </div>
       </div>
-      <style scoped jsx>
+      <style jsx>
         {`
           .tech-stack {
             position: relative;

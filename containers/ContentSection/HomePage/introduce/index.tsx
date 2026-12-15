@@ -1,5 +1,3 @@
-import React from 'react';
-
 import HomeRight from '@/components/Home/HomeRight';
 import HomeLeft from '@/components/Home/HomeLeft';
 import Avatar from '@/components/Home/Avatar';
@@ -10,12 +8,10 @@ const Introduce = () => {
       <HomeRight />
       <HomeLeft />
       <Avatar />
-      <style scoped jsx>
+      <style jsx>
         {`
           .home-section {
-            //padding-left: 5%;
             height: 100vh;
-            display: -webkit-flex;
             display: flex;
             align-items: center;
             line-height: 6rem;

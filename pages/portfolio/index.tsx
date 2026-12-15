@@ -1,15 +1,20 @@
-function Portfolio() {
+import Meta from '@/components/Meta';
+
+export default function Portfolio() {
   return (
     <div>
+      <Meta
+        title="Portfolio"
+        description="Selected projects by Hossein Sharifinia."
+      />
       <h1>Portfolio</h1>
-
-      <h4>coming soon</h4>
-      <style scoped>
+      <p>coming soon</p>
+      <style jsx>
         {`
-          h1{
-        margin-top: 2rem
+          h1 {
+            margin-top: 2rem;
           }
-          h4{
+          p {
             margin-top: 5rem;
           }
         `}
@@ -17,5 +22,3 @@ function Portfolio() {
     </div>
   );
 }
-
-export default Portfolio;

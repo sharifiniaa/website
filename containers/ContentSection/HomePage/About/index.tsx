@@ -1,9 +1,7 @@
 import {about} from '@/mock';
-import ButtonOutline from '@/components/Buttons/ButtounOutline';
-// import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
-// import {faSmile} from '@fortawesome/free-regular-svg-icons';
+import ButtonOutline from '@/components/Buttons/ButtonOutline';
 
-const index = () => {
+const About = () => {
   return (
     <div id="about-me" className="about pt-4 color-black">
       <div className="about__wrapper px-3 px-sm-5">
@@ -15,18 +13,12 @@ const index = () => {
             {about.message}
           </p>
           <br />
-          {/*          <p className="about-content__info text-7 m-0 color-light-blue">
-            <FontAwesomeIcon
-              className="about-me-description-icon text-10 "
-              icon={faSmile}
-            />
-          </p>*/}
           <div className="about-content__cta-holder mt-4 mb-0">
-            <ButtonOutline title="Download Resume" link="/resume.pdf" />
+            <ButtonOutline title="Download Resume" href="/resume.pdf" />
           </div>
         </div>
       </div>
-      <style scoped jsx>
+      <style jsx>
         {`
           .about {
             position: relative;
@@ -40,19 +32,10 @@ const index = () => {
           .about__wrapper .about-content__text {
             line-height: 30px;
           }
-          .about__wrapper .about-content__info {
-            line-height: 35px;
-          }
-
-          .about-me-description-icon {
-            vertical-align: middle;
-            display: inline;
-            margin: 3px;
-          }
         `}
       </style>
     </div>
   );
 };
 
-export default index;
+export default About;

@@ -1,5 +1,3 @@
-@use 'sass:map';
-
 $colors: (
   'black': #051923,
   'gray': #243b4a,
@@ -18,39 +16,6 @@ $colors: (
   .bg-color-#{$colorPrefix} {
     background-color: $color;
   }
-}
-
-@keyframes scroll {
-  0% {
-    top: 8px;
-  }
-  40% {
-    opacity: 0.6;
-  }
-  50% {
-    opacity: 0.5;
-  }
-  60% {
-    opacity: 0.4;
-  }
-  80% {
-    opactity: 0.2;
-  }
-  90% {
-    opacity: 0.1;
-  }
-  100% {
-    top: 43px;
-    opacity: 0;
-  }
-}
-
-.section-title {
-  font-size: 30px;
-  line-height: 100%;
-  margin: 0 0 1rem;
-  color: map.get($colors, 'blue');
-  padding: 20px 0;
 }
 
 $font-sizes: (
@@ -96,8 +61,4 @@ $font-weights: (
   .font-weight-#{$weight} {
     font-weight: $font-weight;
   }
-}
-
-.lh-lg {
-  line-height: 2em;
 }

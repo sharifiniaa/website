@@ -1,4 +1,3 @@
-import React from 'react';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {faSmile} from '@fortawesome/free-regular-svg-icons';
 import InfoText from '@/components/Contact/InfoText';
@@ -8,7 +7,7 @@ import ContactForm from '@/components/Contact/ContactForm';
 
 const Contact = () => {
   return (
-    <div id="contact" className="contact pt-4 .bg-color-black">
+    <div id="contact" className="contact pt-4 bg-color-black">
       <div className="contact__wrapper p-sm-5 p-3">
         <div className="contact-content">
           <h2 className="contact-content__title font-weight-700 text-9 mb-3 pt-3 color-blue">
@@ -26,8 +25,12 @@ const Contact = () => {
               </p>
 
               <div className="contact-content__holder--info__personal mt-4">
-                {contactData.personal_info.map((item, i) => (
-                  <InfoText key={i} title={item.title} text={item.text} />
+                {contactData.personal_info.map(item => (
+                  <InfoText
+                    key={item.title}
+                    title={item.title}
+                    text={item.text}
+                  />
                 ))}
               </div>
             </div>
@@ -37,7 +40,7 @@ const Contact = () => {
           </div>
         </div>
       </div>
-      <style scoped jsx>
+      <style jsx>
         {`
           .contact {
             position: relative;
