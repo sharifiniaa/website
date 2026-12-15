@@ -68,19 +68,19 @@ const Socials = () => {
               flex-wrap: wrap;
             }
           }
-           @media (max-width: 359.98px) {
-           .socials{
-           display: flex;
-           justify-content: space-between;
-           }
-               .link-icon {
-               margin-left: 10px;
-               transform: scale(0.8);
-               }
-               .link-icon:first-child{
-               margin-left: 0;
-               }
-           }
+          @media (max-width: 359.98px) {
+            .socials {
+              display: flex;
+              justify-content: space-between;
+            }
+            .link-icon {
+              margin-left: 10px;
+              transform: scale(0.8);
+            }
+            .link-icon:first-child {
+              margin-left: 0;
+            }
+          }
         `}
       </style>
     </div>

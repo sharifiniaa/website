@@ -1,37 +1,77 @@
 import React from 'react';
-import {useForm, SubmitHandler} from "react-hook-form";
-
+import {useForm, SubmitHandler} from 'react-hook-form';
 
 type Inputs = {
-    name: string;
-    mail: string;
-    subject: string;
-    message: string;
-}
+  name: string;
+  mail: string;
+  subject: string;
+  message: string;
+};
 
 const ContactForm = () => {
-    const { register, handleSubmit, formState: { errors } } = useForm<Inputs>();
-    const onSubmit: SubmitHandler<Inputs> = data => console.log(data);
+  const {
+    register,
+    handleSubmit,
+    formState: {errors},
+  } = useForm<Inputs>();
+  const onSubmit: SubmitHandler<Inputs> = data => console.log(data);
 
   return (
-    <form className="contact-form bg-color-dark-blue p-3 p-sm-5" onSubmit={handleSubmit(onSubmit)}>
+    <form
+      className="contact-form bg-color-dark-blue p-3 p-sm-5"
+      onSubmit={handleSubmit(onSubmit)}
+    >
       <div className="py-3 mt-2 mb-0 text-5">
-        <input type="text" className={errors.name ? 'is-error' : undefined} placeholder="Name" {...register('name', {required: 'please write your name'})} />
-          {errors.name && <small className='color-danger text-3'>{errors.name?.message}</small>}
+        <input
+          type="text"
+          className={errors.name ? 'is-error' : undefined}
+          placeholder="Name"
+          {...register('name', {required: 'please write your name'})}
+        />
+        {errors.name && (
+          <small className="color-danger text-3">{errors.name?.message}</small>
+        )}
       </div>
       <div className="py-3 mt-2 mb-0 text-5">
-        <input type="email" className={errors.mail ? 'is-error' : undefined} placeholder="Email" {...register('mail', {required: 'Please insert valid Email address'})} />
-          {errors.mail && <small className='color-danger text-3'>{errors.mail?.message}</small>}
+        <input
+          type="email"
+          className={errors.mail ? 'is-error' : undefined}
+          placeholder="Email"
+          {...register('mail', {required: 'Please insert valid Email address'})}
+        />
+        {errors.mail && (
+          <small className="color-danger text-3">{errors.mail?.message}</small>
+        )}
       </div>
       <div className="py-3 mt-2 mb-0 text-5">
-        <input className={errors.subject ? 'is-error' : undefined} type="text" placeholder="Subject" {...register('subject', {required: 'Please insert subject'})} />
-          {errors.subject && <small className='color-danger text-3'>{errors.subject?.message}</small>}
+        <input
+          className={errors.subject ? 'is-error' : undefined}
+          type="text"
+          placeholder="Subject"
+          {...register('subject', {required: 'Please insert subject'})}
+        />
+        {errors.subject && (
+          <small className="color-danger text-3">
+            {errors.subject?.message}
+          </small>
+        )}
       </div>
       <div className="py-3 mt-2 mb-0 text-5">
-        <textarea rows={6} className={errors.message ? 'is-error' : undefined} placeholder="Message" {...register('message', {required: 'Please write a message for me'})} />
-          {errors.message && <small className='color-danger text-3'>{errors.message?.message}</small>}
+        <textarea
+          rows={6}
+          className={errors.message ? 'is-error' : undefined}
+          placeholder="Message"
+          {...register('message', {required: 'Please write a message for me'})}
+        />
+        {errors.message && (
+          <small className="color-danger text-3">
+            {errors.message?.message}
+          </small>
+        )}
       </div>
-        <button className='contact-button d-block mt-3' type='submit'>SEND</button>
+      <button className="contact-button d-block mt-3" type="submit">
+        SEND
+      </button>
 
       <style scoped jsx>
         {`

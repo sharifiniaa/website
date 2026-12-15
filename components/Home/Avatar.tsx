@@ -1,4 +1,3 @@
-
 const Avatar = () => {
   return (
     <div className="avatar">

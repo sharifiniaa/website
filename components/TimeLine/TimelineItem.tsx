@@ -96,12 +96,11 @@ const TimelineItem: FC<Props> = ({data}) => {
             top: 10px;
             transition: 300ms;
           }
-          @media (max-width: 359.98px){
-              .content-text{
-                font-size: 14px
-              }
+          @media (max-width: 359.98px) {
+            .content-text {
+              font-size: 14px;
+            }
           }
-          
         `}
       </style>
     </div>

@@ -13,12 +13,15 @@ const ButtonOutline: FC<IButtonOutline> = ({
   square = false,
   className,
 }) => {
-    const onClickHandler = () => {
-        window.location.href = window.location.origin + link
-    }
+  const onClickHandler = () => {
+    window.location.href = window.location.origin + link;
+  };
   return (
-    <div onClick={link ? onClickHandler : undefined} className={`button-outline ${className} ${square ? 'square' : ''}`}>
-        <span className="button-outline__tag">{title}</span>
+    <div
+      onClick={link ? onClickHandler : undefined}
+      className={`button-outline ${className} ${square ? 'square' : ''}`}
+    >
+      <span className="button-outline__tag">{title}</span>
       <style scoped jsx>
         {`
           .button-outline {
