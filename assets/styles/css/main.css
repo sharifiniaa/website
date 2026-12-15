@@ -18,3 +18,8 @@ button:focus-visible {
 html {
   scroll-behavior: smooth;
 }
+
+/* Font Awesome 7 pads icons to a fixed width; keep their natural width. */
+:root {
+  --fa-width: auto;
+}
