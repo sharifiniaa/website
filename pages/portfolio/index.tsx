@@ -1,24 +1,14 @@
 import Meta from '@/components/Meta';
+import ProjectsPage from '@/containers/ContentSection/ProjectsPage';
 
 export default function Portfolio() {
   return (
-    <div>
+    <>
       <Meta
-        title="Portfolio"
-        description="Selected projects by Hossein Sharifinia."
+        title="Projects"
+        description="Websites, web apps and open source tools built by Hossein Sharifinia with React, Next.js and TypeScript."
       />
-      <h1>Portfolio</h1>
-      <p>coming soon</p>
-      <style jsx>
-        {`
-          h1 {
-            margin-top: 2rem;
-          }
-          p {
-            margin-top: 5rem;
-          }
-        `}
-      </style>
-    </div>
+      <ProjectsPage />
+    </>
   );
 }

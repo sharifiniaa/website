@@ -9,6 +9,7 @@ const menuItems = [
   {href: '/#home', label: 'Home'},
   {href: '/#about-me', label: 'About Me'},
   {href: '/#tech-stack', label: 'Tech Stack'},
+  {href: '/portfolio', label: 'Projects'},
   {href: '/#contact', label: 'Contact'},
 ];
 
