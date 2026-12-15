@@ -6,16 +6,10 @@
   "useTabs": false,
   "arrowParens": "avoid",
   "bracketSpacing": false,
+  "bracketSameLine": false,
   "endOfLine": "lf",
-  "htmlWhitespaceSensitivity": "css",
-  "insertPragma": false,
-  "jsxBracketSameLine": false,
   "jsxSingleQuote": false,
   "printWidth": 80,
   "proseWrap": "always",
-  "quoteProps": "as-needed",
-  "requirePragma": false,
-  "importOrder": ["^containers/(.*)$", "^components/(.*)$", "^[./]"],
-  "importOrderSeparation": true,
-  "importOrderSortSpecifiers": true
+  "quoteProps": "as-needed"
 }

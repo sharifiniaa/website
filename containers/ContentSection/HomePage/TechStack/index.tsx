@@ -1,7 +1,7 @@
 import React from 'react';
 import {FontAwesomeIcon} from '@fortawesome/react-fontawesome';
 import {faRocket} from '@fortawesome/free-solid-svg-icons';
-import {skills} from 'mock';
+import {skills} from '@/mock';
 
 import TechItem from './TechItem';
 

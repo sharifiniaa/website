@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {IBurger} from './Burger';
-import {smoothScroll} from 'utils/helper/smoothScroll';
+import {smoothScroll} from '@/utils/helper/smoothScroll';
 
 const Menu: FC<IBurger> = ({open, setOpen}) => {
   const onClickHandler = (target: string) => {

@@ -1,5 +1,5 @@
 import {useEffect, useRef, useState} from 'react';
-import Burger from 'components/NavBar/Burger';
+import Burger from '@/components/NavBar/Burger';
 
 function NavBar() {
   const [open, setOpen] = useState(false);

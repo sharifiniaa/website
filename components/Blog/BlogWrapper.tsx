@@ -1,5 +1,5 @@
 import Article from './Article';
-import {blog} from 'mock';
+import {blog} from '@/mock';
 
 const BlogWrapper = () => {
   return (

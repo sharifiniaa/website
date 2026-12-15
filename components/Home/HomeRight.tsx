@@ -12,8 +12,8 @@ const HomeRight = () => {
       <p className="about-me text-6 color-light-blue">
         My passion is to create interfaces, experiences & applications for
         businesses across the world and beyond. Got a question? Drop me a
-        <Link legacyBehavior href="/#contact">
-          <a className="message-link color-white pl-2">Message!</a>
+        <Link href="/#contact" className="message-link color-white pl-2">
+          Message!
         </Link>
         {/*<FontAwesomeIcon className="pl-2"  icon={faSmile} />*/}
       </p>
@@ -26,11 +26,11 @@ const HomeRight = () => {
             flex-direction: column;
             padding: 0 5%;
           }
-          .message-link {
+          .about-me :global(.message-link) {
             text-decoration: none;
             transition: all 250ms ease;
           }
-          .message-link:hover {
+          .about-me :global(.message-link:hover) {
             color: #0582ca;
           }
           .about-me {
@@ -44,11 +44,11 @@ const HomeRight = () => {
               flex: 0 0 100%;
             }
           }
-          @media (max-width: 359.98px){
+          @media (max-width: 359.98px) {
             .home-right {
               padding-top: 100px;
             }
-            .my-name{
+            .my-name {
               font-size: 4rem;
             }
           }

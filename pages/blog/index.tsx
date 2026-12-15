@@ -1,4 +1,4 @@
-import BlogPage from 'containers/ContentSection/BlogPage';
+import BlogPage from '@/containers/ContentSection/BlogPage';
 
 function Blog() {
   return <BlogPage />;

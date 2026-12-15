@@ -15,29 +15,28 @@ type Props = {
 const Article: FC<Props> = ({data}) => {
   return (
     <div className="article-holder  bg-color-gray mb-4">
-      <Link legacyBehavior href="/">
-        <a className="article-top color-white ">
-          <div className="article-top image-holder d-block ">
-            <img
-              alt=""
-              src={data.image}
-              className="article-top image-holder image "
-            />
-          </div>
-          <h4 className="article-top article-top-title text-7 color-blue font-weight-700 m-0 pt-3 pb-0 ">
-            {data.title}
-          </h4>
-        </a>
+      <Link href="/" className="article-top color-white ">
+        <div className="article-top image-holder d-block ">
+          <img
+            alt=""
+            src={data.image}
+            className="article-top image-holder image "
+          />
+        </div>
+        <h4 className="article-top article-top-title text-7 color-blue font-weight-700 m-0 pt-3 pb-0 ">
+          {data.title}
+        </h4>
       </Link>
       <div className="article-bottom ">
         <p className="article-bottom description text-5 color-light-blue mb-3">
           {data.description.slice(0, 100)}...
         </p>
         <div className="article-bottom article-bottom-link w-100">
-          <Link legacyBehavior href={`/blog/${data.id}`}>
-            <a className="article-bottom article-bottom-link-title color-white pt-3 pb-3">
-              Continue reading..
-            </a>
+          <Link
+            href={`/blog/${data.id}`}
+            className="article-bottom article-bottom-link-title color-white pt-3 pb-3"
+          >
+            Continue reading..
           </Link>
         </div>
       </div>
@@ -50,7 +49,7 @@ const Article: FC<Props> = ({data}) => {
           .article-holder:nth-child(2) {
             margin-left: 3%;
           }
-          .article-top {
+          .article-holder :global(.article-top) {
             transition: color 250ms linear;
             text-decoration: none;
           }
@@ -73,16 +72,16 @@ const Article: FC<Props> = ({data}) => {
           .description {
             line-height: 30px;
           }
-          .article-bottom-link-title {
+          .article-bottom-link :global(.article-bottom-link-title) {
             transition: color 250ms linear;
             text-decoration: none;
             margin: 0 auto;
             width: 100%;
             display: inline-block;
             text-align: center;
-            &:hover {
-              color: #0582ca;
-            }
+          }
+          .article-bottom-link :global(.article-bottom-link-title:hover) {
+            color: #0582ca;
           }
           @media (max-width: 768px) {
             .article-holder {

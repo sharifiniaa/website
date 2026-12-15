@@ -1,6 +1,9 @@
 node_modules
 public
-src/assets/styles/css/bootstrap.min.css
+assets/styles/css/bootstrap-grid.min.css
+package-lock.json
+next-env.d.ts
+.claude
 coverage
 dist
 build

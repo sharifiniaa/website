@@ -1,5 +1,5 @@
 import React from 'react';
-import BlogWrapper from 'components/Blog/BlogWrapper';
+import BlogWrapper from '@/components/Blog/BlogWrapper';
 
 const Blog = () => {
   return (

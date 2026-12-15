@@ -1,8 +1,8 @@
 import React from 'react';
 
-import HomeRight from 'components/Home/HomeRight';
-import HomeLeft from 'components/Home/HomeLeft';
-import Avatar from 'components/Home/Avatar';
+import HomeRight from '@/components/Home/HomeRight';
+import HomeLeft from '@/components/Home/HomeLeft';
+import Avatar from '@/components/Home/Avatar';
 
 const Introduce = () => {
   return (

@@ -1,5 +1,5 @@
 import TimelineItem from './TimelineItem';
-import {resume} from 'mock';
+import {resume} from '@/mock';
 
 const TimeLine = () => {
   return (
