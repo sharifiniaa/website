@@ -1,9 +1,7 @@
-import React from 'react';
-
 const IconScroll = () => {
   return (
     <div className="icon-scroll">
-      <style scoped jsx>
+      <style jsx>
         {`
           .icon-scroll {
             position: absolute;
@@ -18,32 +16,52 @@ const IconScroll = () => {
             transition: right 0.5s;
           }
           .icon-scroll:after {
-              content: '';
-              position: absolute;
-              z-index: -1;
-              background-color: #051923;
-              width: 58px;
-              height: 80px;
-              border-radius: 25px;
-              transform: translate(-10px, -10px);
-              transition: all 0.3s;
-            }
-            .icon-scroll:before {
-              content: '';
-              position: absolute;
-              width: 8px;
-              height: 8px;
-              background: #0582ca;
-              margin-left: -4px;
+            content: '';
+            position: absolute;
+            z-index: -1;
+            background-color: #051923;
+            width: 58px;
+            height: 80px;
+            border-radius: 25px;
+            transform: translate(-10px, -10px);
+            transition: all 0.3s;
+          }
+          .icon-scroll:before {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #0582ca;
+            margin-left: -4px;
+            top: 8px;
+            border-radius: 4px;
+            animation: scroll 1.5s infinite;
+            left: 50%;
+          }
+          @keyframes scroll {
+            0% {
               top: 8px;
-              border-radius: 4px;
-              -webkit-animation-duration: 1.5s;
-              animation-duration: 1.5s;
-              -webkit-animation-iteration-count: infinite;
-              animation-iteration-count: infinite;
-              -webkit-animation-name: scroll;
-              left: 50%;
             }
+            40% {
+              opacity: 0.6;
+            }
+            50% {
+              opacity: 0.5;
+            }
+            60% {
+              opacity: 0.4;
+            }
+            80% {
+              opacity: 0.2;
+            }
+            90% {
+              opacity: 0.1;
+            }
+            100% {
+              top: 43px;
+              opacity: 0;
+            }
+          }
           @media (max-width: 1200px) {
             .icon-scroll {
               display: none;

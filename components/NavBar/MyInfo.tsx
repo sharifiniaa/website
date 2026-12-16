@@ -6,7 +6,7 @@ const MyInfo = () => {
       <MyInfoItem title="Name" content="Hossein Sharifinia" />
       <MyInfoItem title="Role" content="Software Engineer" />
       <MyInfoItem title="Email" content="hosein.sharifinia@gmail.com" />
-      <style scoped jsx>
+      <style jsx>
         {`
           .my-info-wrapper {
             margin-top: 5rem;

@@ -1,15 +1,21 @@
+import Image from 'next/image';
 
 const Avatar = () => {
   return (
     <div className="avatar">
-      <style scoped jsx>
+      <Image
+        src="/me.png"
+        alt="Hossein Sharifinia"
+        fill
+        sizes="120px"
+        style={{objectFit: 'cover', objectPosition: 'top'}}
+      />
+      <style jsx>
         {`
           .avatar {
             position: fixed;
             top: 7rem;
             right: 1rem;
-            background-image: url('/me.png');
-            background-size: 100%;
             width: 120px;
             height: 120px;
             box-sizing: border-box;

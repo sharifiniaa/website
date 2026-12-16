@@ -1,49 +1,31 @@
+import Link from 'next/link';
 import {FC} from 'react';
-import {IBurger} from './Burger';
-import {smoothScroll} from 'utils/helper/smoothScroll';
 
-const Menu: FC<IBurger> = ({open, setOpen}) => {
-  const onClickHandler = (target: string) => {
-    smoothScroll(target);
-    setOpen(!open);
-  };
+type Props = {
+  onNavigate: () => void;
+};
+
+const menuItems = [
+  {href: '/#home', label: 'Home'},
+  {href: '/#about-me', label: 'About Me'},
+  {href: '/#tech-stack', label: 'Tech Stack'},
+  {href: '/portfolio', label: 'Projects'},
+  {href: '/#contact', label: 'Contact'},
+];
+
+const Menu: FC<Props> = ({onNavigate}) => {
   return (
     <div>
       <ul className="menu d-inline-block">
-        <li className="menu__menu-item">
-          <a
-            className="menu__menu-item menu-item-link"
-            onClick={onClickHandler.bind(this, 'home')}
-          >
-            Home
-          </a>
-        </li>
-        <li className="menu__menu-item">
-          <a
-            onClick={onClickHandler.bind(this, 'about-me')}
-            className="menu__menu-item menu-item-link"
-          >
-            About Me
-          </a>
-        </li>
-        <li className="menu__menu-item">
-          <a
-            onClick={onClickHandler.bind(this, 'tech-stack')}
-            className="menu__menu-item menu-item-link"
-          >
-            Tech Stack
-          </a>
-        </li>
-        <li className="menu__menu-item">
-          <a
-            onClick={onClickHandler.bind(this, 'contact')}
-            className="menu__menu-item menu-item-link"
-          >
-            Contact
-          </a>
-        </li>
+        {menuItems.map(({href, label}) => (
+          <li key={href} className="menu__menu-item">
+            <Link href={href} className="menu-item-link" onClick={onNavigate}>
+              {label}
+            </Link>
+          </li>
+        ))}
       </ul>
-      <style scoped jsx>
+      <style jsx>
         {`
           .menu {
             list-style: none;
@@ -54,7 +36,7 @@ const Menu: FC<IBurger> = ({open, setOpen}) => {
             font-size: 30px;
           }
 
-          .menu-item-link {
+          .menu :global(.menu-item-link) {
             cursor: pointer;
             color: #fff;
             padding: 5px 0;
@@ -65,7 +47,7 @@ const Menu: FC<IBurger> = ({open, setOpen}) => {
             text-decoration: none;
           }
 
-          .menu-item-link:after {
+          .menu :global(.menu-item-link::after) {
             content: '';
             display: block;
             width: 0;
@@ -77,11 +59,11 @@ const Menu: FC<IBurger> = ({open, setOpen}) => {
             z-index: -1;
           }
 
-          .menu-item-link:hover::after {
+          .menu :global(.menu-item-link:hover::after) {
             width: 110%;
           }
 
-          .menu-item-link:focus::after {
+          .menu :global(.menu-item-link:focus-visible::after) {
             width: 110%;
           }
         `}

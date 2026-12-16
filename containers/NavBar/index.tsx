@@ -1,29 +1,36 @@
 import {useEffect, useRef, useState} from 'react';
-import Burger from 'components/NavBar/Burger';
+import BurgerIcon from '@/components/NavBar/BurgerIcon';
+import Navbar from '@/components/NavBar/Navbar';
 
-function NavBar() {
+const NAV_PANEL_ID = 'main-navigation';
+
+const NavBar = () => {
   const [open, setOpen] = useState(false);
-
-  const navRef = useRef<HTMLDivElement | null>(null);
+  const navRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const handler = event => {
-      if (!navRef?.current?.contains(event.target)) {
+    const closeOnOutsideClick = (event: MouseEvent) => {
+      if (!navRef.current?.contains(event.target as Node)) {
         setOpen(false);
       }
     };
 
-    document.addEventListener('mousedown', handler);
+    document.addEventListener('mousedown', closeOnOutsideClick);
 
     return () => {
-      document.removeEventListener('mousedown', handler);
+      document.removeEventListener('mousedown', closeOnOutsideClick);
     };
-  });
+  }, []);
 
   return (
-    <div ref={navRef} className="navbar">
-      <Burger open={open} setOpen={setOpen} />
-      <style scoped jsx>
+    <nav ref={navRef} className="navbar" aria-label="Main">
+      <BurgerIcon
+        open={open}
+        controls={NAV_PANEL_ID}
+        onToggle={() => setOpen(isOpen => !isOpen)}
+      />
+      <Navbar id={NAV_PANEL_ID} open={open} onClose={() => setOpen(false)} />
+      <style jsx>
         {`
           .navbar {
             position: fixed;
@@ -46,8 +53,8 @@ function NavBar() {
           }
         `}
       </style>
-    </div>
+    </nav>
   );
-}
+};
 
 export default NavBar;

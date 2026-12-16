@@ -1,9 +1,11 @@
-const path = require('path');
-
-module.exports = {
-  sassOptions: {
-    includePaths: [path.join(__dirname)],
-    prependData: `
-			@import "assets/styles/sass/abstracts/_variables.scss";`,
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  reactStrictMode: true,
+  // Stop `next dev` from writing an AGENTS.md file into the repository.
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
   },
 };
+
+module.exports = nextConfig;

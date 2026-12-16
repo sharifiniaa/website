@@ -1,6 +1,6 @@
 import {ReactNode} from 'react';
-import ContentSection from '../containers/ContentSection';
-import NavBar from '../containers/NavBar';
+import ContentSection from '@/containers/ContentSection';
+import NavBar from '@/containers/NavBar';
 
 type Props = {
   children: ReactNode;

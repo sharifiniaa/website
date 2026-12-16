@@ -1,16 +1,16 @@
 import TimelineItem from './TimelineItem';
-import {resume} from 'mock';
+import {resume} from '@/mock';
 
 const TimeLine = () => {
   return (
     <ul className="timeline">
-      {resume.map((item, i) => (
-        <TimelineItem data={item} key={i} />
+      {resume.map(item => (
+        <TimelineItem data={item} key={item.date} />
       ))}
-      <style scoped>
+      <style jsx>
         {`
-          .timeline{
-              padding-left: 100px;
+          .timeline {
+            padding-left: 100px;
           }
         `}
       </style>

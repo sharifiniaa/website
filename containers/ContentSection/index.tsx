@@ -1,14 +1,14 @@
-import { ReactNode } from "react";
+import {ReactNode} from 'react';
 
-type Props =  {
-  children: ReactNode
-}
+type Props = {
+  children: ReactNode;
+};
 
-const ContentSection = ({children} : Props) => {
+const ContentSection = ({children}: Props) => {
   return (
-    <div className="content-section">
+    <main className="content-section">
       {children}
-      <style scoped>{`
+      <style jsx>{`
         .content-section {
           margin-left: 320px;
           width: calc(100% - 320px);
@@ -26,7 +26,7 @@ const ContentSection = ({children} : Props) => {
           }
         }
       `}</style>
-    </div>
+    </main>
   );
 };
 

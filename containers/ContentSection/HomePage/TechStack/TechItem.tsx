@@ -1,13 +1,9 @@
 import {FC} from 'react';
 import Image from 'next/image';
-
-export interface ITechItem {
-  name: string;
-  image: string;
-}
+import {Skill} from '@/mock';
 
 type Props = {
-  item: ITechItem;
+  item: Skill;
 };
 
 const TechItem: FC<Props> = ({item}) => {
@@ -27,7 +23,7 @@ const TechItem: FC<Props> = ({item}) => {
           {item.name}
         </p>
       </div>
-      <style scoped jsx>
+      <style jsx>
         {`
           .skills {
             margin: 0.8rem 0;

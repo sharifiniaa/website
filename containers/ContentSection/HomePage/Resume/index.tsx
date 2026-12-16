@@ -1,5 +1,4 @@
-import React from 'react';
-import Timeline from '../../../../components/TimeLine';
+import Timeline from '@/components/TimeLine';
 
 const Resume = () => {
   return (
@@ -12,7 +11,7 @@ const Resume = () => {
           <Timeline />
         </div>
       </div>
-      <style scoped jsx>
+      <style jsx>
         {`
           .resume {
             position: relative;

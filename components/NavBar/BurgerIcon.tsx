@@ -1,14 +1,26 @@
 import {FC} from 'react';
-import {IBurger} from './Burger';
 
-const BurgerIcon: FC<IBurger> = ({open, setOpen}) => {
+type Props = {
+  open: boolean;
+  controls: string;
+  onToggle: () => void;
+};
+
+const BurgerIcon: FC<Props> = ({open, controls, onToggle}) => {
   return (
-    <div className="burger-icon" onClick={() => setOpen(!open)}>
-      <div className={`burger-nth-child ${open ? 'opened' : ''}`} />
-      <div className={`burger-nth-child ${open ? 'opened' : ''}`} />
-      <div className={`burger-nth-child ${open ? 'opened' : ''}`} />
+    <button
+      type="button"
+      className="burger-icon"
+      aria-label={open ? 'Close menu' : 'Open menu'}
+      aria-expanded={open}
+      aria-controls={controls}
+      onClick={onToggle}
+    >
+      <span className={`burger-nth-child ${open ? 'opened' : ''}`} />
+      <span className={`burger-nth-child ${open ? 'opened' : ''}`} />
+      <span className={`burger-nth-child ${open ? 'opened' : ''}`} />
 
-      <style scoped jsx>
+      <style jsx>
         {`
           .burger-icon {
             width: 2rem;
@@ -21,6 +33,9 @@ const BurgerIcon: FC<IBurger> = ({open, setOpen}) => {
             justify-content: space-around;
             flex-flow: column nowrap;
             z-index: 20;
+            padding: 0;
+            border: 0;
+            background: none;
           }
           .burger-nth-child {
             border-radius: 10px;
@@ -57,7 +72,7 @@ const BurgerIcon: FC<IBurger> = ({open, setOpen}) => {
           }
         `}
       </style>
-    </div>
+    </button>
   );
 };
 

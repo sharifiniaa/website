@@ -1,39 +1,110 @@
-import React from 'react';
-import {useForm, SubmitHandler} from "react-hook-form";
-
+import {HTMLInputTypeAttribute} from 'react';
+import {RegisterOptions, SubmitHandler, useForm} from 'react-hook-form';
 
 type Inputs = {
-    name: string;
-    mail: string;
-    subject: string;
-    message: string;
-}
+  name: string;
+  mail: string;
+  subject: string;
+  message: string;
+};
+
+type Field = {
+  name: keyof Inputs;
+  label: string;
+  type?: HTMLInputTypeAttribute;
+  autoComplete?: string;
+  multiline?: boolean;
+  rules: RegisterOptions<Inputs, keyof Inputs>;
+};
+
+const fields: Field[] = [
+  {
+    name: 'name',
+    label: 'Name',
+    autoComplete: 'name',
+    rules: {required: 'Please write your name'},
+  },
+  {
+    name: 'mail',
+    label: 'Email',
+    type: 'email',
+    autoComplete: 'email',
+    rules: {
+      required: 'Please insert your email address',
+      pattern: {
+        value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+        message: 'Please insert a valid email address',
+      },
+    },
+  },
+  {
+    name: 'subject',
+    label: 'Subject',
+    rules: {required: 'Please insert a subject'},
+  },
+  {
+    name: 'message',
+    label: 'Message',
+    multiline: true,
+    rules: {required: 'Please write a message for me'},
+  },
+];
 
 const ContactForm = () => {
-    const { register, handleSubmit, formState: { errors } } = useForm<Inputs>();
-    const onSubmit: SubmitHandler<Inputs> = data => console.log(data);
+  const {
+    register,
+    handleSubmit,
+    formState: {errors},
+  } = useForm<Inputs>();
+
+  // TODO: send the message to an email or form service. Nothing is delivered yet.
+  const onSubmit: SubmitHandler<Inputs> = data => {
+    // eslint-disable-next-line no-console
+    console.log(data);
+  };
 
   return (
-    <form className="contact-form bg-color-dark-blue p-3 p-sm-5" onSubmit={handleSubmit(onSubmit)}>
-      <div className="py-3 mt-2 mb-0 text-5">
-        <input type="text" className={errors.name ? 'is-error' : undefined} placeholder="Name" {...register('name', {required: 'please write your name'})} />
-          {errors.name && <small className='color-danger text-3'>{errors.name?.message}</small>}
-      </div>
-      <div className="py-3 mt-2 mb-0 text-5">
-        <input type="email" className={errors.mail ? 'is-error' : undefined} placeholder="Email" {...register('mail', {required: 'Please insert valid Email address'})} />
-          {errors.mail && <small className='color-danger text-3'>{errors.mail?.message}</small>}
-      </div>
-      <div className="py-3 mt-2 mb-0 text-5">
-        <input className={errors.subject ? 'is-error' : undefined} type="text" placeholder="Subject" {...register('subject', {required: 'Please insert subject'})} />
-          {errors.subject && <small className='color-danger text-3'>{errors.subject?.message}</small>}
-      </div>
-      <div className="py-3 mt-2 mb-0 text-5">
-        <textarea rows={6} className={errors.message ? 'is-error' : undefined} placeholder="Message" {...register('message', {required: 'Please write a message for me'})} />
-          {errors.message && <small className='color-danger text-3'>{errors.message?.message}</small>}
-      </div>
-        <button className='contact-button d-block mt-3' type='submit'>SEND</button>
+    <form
+      className="contact-form bg-color-dark-blue p-3 p-sm-5"
+      onSubmit={handleSubmit(onSubmit)}
+      noValidate
+    >
+      {fields.map(({name, label, type, autoComplete, multiline, rules}) => {
+        const error = errors[name];
+        const controlProps = {
+          ...register(name, rules),
+          className: error ? 'is-error' : undefined,
+          placeholder: label,
+          autoComplete,
+          'aria-label': label,
+          'aria-invalid': Boolean(error),
+          'aria-describedby': error ? `${name}-error` : undefined,
+        };
 
-      <style scoped jsx>
+        return (
+          <div key={name} className="py-3 mt-2 mb-0 text-5">
+            {multiline ? (
+              <textarea rows={6} {...controlProps} />
+            ) : (
+              <input type={type ?? 'text'} {...controlProps} />
+            )}
+            {error && (
+              <small
+                id={`${name}-error`}
+                role="alert"
+                className="color-danger text-3"
+              >
+                {error.message}
+              </small>
+            )}
+          </div>
+        );
+      })}
+      <button className="contact-button d-block mt-3" type="submit">
+        SEND
+      </button>
+
+      <style jsx>
         {`
           .contact-form input,
           .contact-form textarea {
@@ -48,6 +119,14 @@ const ContactForm = () => {
           }
           .contact-form textarea {
             height: 150px;
+          }
+          .contact-form input:focus-visible,
+          .contact-form textarea:focus-visible {
+            box-shadow: 0 2px 0 #fff;
+          }
+          .contact-button:focus-visible {
+            outline: 2px solid #fff;
+            outline-offset: 4px;
           }
           ::placeholder {
             color: white;

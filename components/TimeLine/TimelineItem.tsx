@@ -1,33 +1,26 @@
 import {FC} from 'react';
-
-export interface ITimeLineItem {
-  date: number;
-  time_ago: string;
-  text: string;
-}
+import {ResumeEntry} from '@/mock';
 
 type Props = {
-  data: ITimeLineItem;
+  data: ResumeEntry;
 };
 
 const TimelineItem: FC<Props> = ({data}) => {
   return (
-    <div>
-      <li className="timeline-item m-0 mr-0 mr-sm-5 mb-4 pt-1">
-        <span className="item-circle " />
-        <div className="item-content mr-0 mr-sm-5 ">
-          <p className="content-text color-light-blue text-5 font-weight-400 ">
-            <b className="text-time pr-2 color-pink font-weight-bold">
-              {data.time_ago}
-            </b>
-            {data.text}
-          </p>
-        </div>
-        <div className="timeline-date color-blue font-weight-700">
-          {data.date}
-        </div>
-      </li>
-      <style scoped jsx>
+    <li className="timeline-item m-0 mr-0 mr-sm-5 mb-4 pt-1">
+      <span className="item-circle " />
+      <div className="item-content mr-0 mr-sm-5 ">
+        <p className="content-text color-light-blue text-5 font-weight-400 ">
+          <b className="text-time pr-2 color-pink font-weight-bold">
+            {data.time_ago}
+          </b>
+          {data.text}
+        </p>
+      </div>
+      <div className="timeline-date color-blue font-weight-700">
+        {data.date}
+      </div>
+      <style jsx>
         {`
           .timeline-item {
             position: relative;
@@ -35,7 +28,7 @@ const TimelineItem: FC<Props> = ({data}) => {
             transition: ease-in-out 300ms;
           }
           .timeline-item:hover p {
-            transition: ease 0.3ms;
+            transition: ease 300ms;
             color: white;
           }
           .timeline-item:hover .item-circle:after {
@@ -96,15 +89,14 @@ const TimelineItem: FC<Props> = ({data}) => {
             top: 10px;
             transition: 300ms;
           }
-          @media (max-width: 359.98px){
-              .content-text{
-                font-size: 14px
-              }
+          @media (max-width: 359.98px) {
+            .content-text {
+              font-size: 14px;
+            }
           }
-          
         `}
       </style>
-    </div>
+    </li>
   );
 };
 

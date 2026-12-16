@@ -2,15 +2,20 @@ import IconScroll from './IconScroll';
 import Menu from './Menu';
 import MyInfo from './MyInfo';
 import {FC} from 'react';
-import {IBurger} from './Burger';
 
-const Navbar: FC<IBurger> = ({open, setOpen}) => {
+type Props = {
+  id: string;
+  open: boolean;
+  onClose: () => void;
+};
+
+const Navbar: FC<Props> = ({id, open, onClose}) => {
   return (
-    <div className="navbar">
-      <Menu open={open} setOpen={setOpen} />
+    <div id={id} className="navbar">
+      <Menu onNavigate={onClose} />
       <MyInfo />
       <IconScroll />
-      <style scoped jsx>
+      <style jsx>
         {`
           .navbar {
             padding-left: 4rem;
@@ -26,6 +31,7 @@ const Navbar: FC<IBurger> = ({open, setOpen}) => {
             .navbar {
               background-color: #024a80;
               transform: ${open ? 'translateX(0)' : 'translateX(-100%)'};
+              visibility: ${open ? 'visible' : 'hidden'};
               box-shadow: 10px 1px 30px #051923;
             }
           }
